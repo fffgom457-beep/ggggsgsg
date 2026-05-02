@@ -1,0 +1,58 @@
+<script>
+const tg = window.Telegram.WebApp;
+tg.expand();
+
+// 🎁 кейсы (товары)
+const cases = {
+  basic: [
+    { name: "Common NFT 🟢", rarity: "common", chance: 70 },
+    { name: "Rare NFT 🔵", rarity: "rare", chance: 25 },
+    { name: "Epic NFT 🟣", rarity: "epic", chance: 5 },
+  ],
+
+  rare: [
+    { name: "Rare NFT 🔵", rarity: "rare", chance: 60 },
+    { name: "Epic NFT 🟣", rarity: "epic", chance: 30 },
+    { name: "Legendary NFT 🟡", rarity: "legendary", chance: 10 },
+  ],
+
+  epic: [
+    { name: "Epic NFT 🟣", rarity: "epic", chance: 70 },
+    { name: "Legendary NFT 🟡", rarity: "legendary", chance: 30 },
+  ]
+};
+
+// 🎲 выпадение
+function getReward(caseType) {
+  const rewards = cases[caseType];
+  let rand = Math.random() * 100;
+  let sum = 0;
+
+  for (let item of rewards) {
+    sum += item.chance;
+    if (rand <= sum) return item;
+  }
+}
+
+// 🎁 открыть кейс
+function openCase(type) {
+  const result = document.getElementById("result");
+
+  result.innerHTML = "🎲 Открываем кейс...";
+  result.classList.add("spin");
+
+  setTimeout(() => {
+    result.classList.remove("spin");
+
+    const reward = getReward(type);
+
+    result.innerHTML = `
+      🎉 Выпало:<br><br>
+      <b class="rarity-${reward.rarity}">
+        ${reward.name}
+      </b><br><br>
+      Редкость: ${reward.rarity}
+    `;
+  }, 1500);
+}
+</script>
